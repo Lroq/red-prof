@@ -1,12 +1,16 @@
 package humain
 
-import "fmt"
+import (
+	"fmt"
+	"math/rand"
+)
 
 // Explorer augmente l'XP
 func Explore(p *Person) {
 	fmt.Println("🌲 Tu pars explorer la forêt...")
-	AddXp(p, 10)
-	fmt.Println("Tu as gagné 10 XP !")
+	xpGagne := 10 + rand.Intn(21)
+	AddXp(p, xpGagne)
+	fmt.Printf("Tu as gagné %d XP !\n", xpGagne)
 }
 
 // Travailler donne de l'argent mais fatigue (HP--)

@@ -1,8 +1,8 @@
 package main
 
-import humain "test/src"
+import humain "red/src"
 
 
 func main() {
-	humain.Test()
+	humain.InitGames()
 }
