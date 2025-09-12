@@ -1,8 +1,7 @@
 package main
 
-import humain "red/src"
-
+import utils "red/src/panel"
 
 func main() {
-	humain.InitGames()
+	utils.InitGames()
 }

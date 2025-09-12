@@ -1,17 +1,18 @@
-package humain
+package utils
 
 import (
 	"fmt"
+	"red/src/humain"
 )
 
 func InitGames() {
 	var choice int
 	fmt.Println("=== Création de ton personnage ===")
-	hero := CreateCustomHero()
+	hero := humain.CreateCustomHero()
 
-	marchand := NewMarchand()
+	marchand := humain.NewMarchand()
 	for {
-		RaceRandomAction(&hero)
+		// humain.RaceRandomAction(&hero)
 
 		fmt.Println("=== HÉROS DU VILLAGE ===")
 		fmt.Println("1. Explorer 🌲")
@@ -19,34 +20,26 @@ func InitGames() {
 		fmt.Println("3. Se reposer 💤")
 		fmt.Println("4. Voir la fiche du héros 📜")
 		fmt.Println("5. Aller voir le marchand 🛒")
-		fmt.Println("6. Quitter ❌")
+		fmt.Println("6. Inventaire 🎒")
+		fmt.Println("7. Quitter ❌")
 		fmt.Print("Choisis une action : ")
 
 		fmt.Scan(&choice)
 
 		switch choice {
 		case 1:
-			Explore(&hero)
+			humain.Explore(&hero)
 		case 2:
-			Work(&hero)
+			humain.Work(&hero)
 		case 3:
-			Rest(&hero)
+			humain.Rest(&hero)
 		case 4:
 			hero.ShowInfo()
 		case 5:
-			// Interaction avec le marchand
-			marchand.ShowStock()
-			var item string
-			var quantite int
-			fmt.Print("Que veux-tu acheter ? (nom exact, ou 'rien' pour quitter) : ")
-			fmt.Scan(&item)
-			if item == "rien" {
-				break
-			}
-			fmt.Print("Combien en veux-tu ? : ")
-			fmt.Scan(&quantite)
-			marchand.Vendre(&hero, item, quantite)
+			marchand.AccessShopMenu(&hero)
 		case 6:
+			humain.AccessInventoryMenu(&hero)
+		case 7:
 			fmt.Println("👋 Merci d'avoir joué !")
 			return
 		default:
