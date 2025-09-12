@@ -30,10 +30,9 @@ func ChooseName() string {
 
 func ChooseCity() string {
 	for {
-		fmt.Println("Choisis une ville d'origine :")
-		fmt.Println("1. Port-Royal")
-		fmt.Println("2. Eldoria")
-		fmt.Println("3. Nivaria")
+		fmt.Println("\033[1;33m1.\033[0m Port-Royal")
+		fmt.Println("\033[1;32m2.\033[0m Eldoria")
+		fmt.Println("\033[1;34m3.\033[0m Nivaria")
 		var choice int
 		fmt.Print("Tape le chiffre correspondant : ")
 		fmt.Scan(&choice)
@@ -53,10 +52,9 @@ func ChooseCity() string {
 
 func ChooseRace() string {
 	for {
-		fmt.Println("Choisis une race :")
-		fmt.Println("1. Arabesque")
-		fmt.Println("2. Elfe")
-		fmt.Println("3. Nain")
+		fmt.Println("\033[1;33m1.\033[0m Arabesque")
+		fmt.Println("\033[1;32m2.\033[0m Elfe")
+		fmt.Println("\033[1;34m3.\033[0m Nain")
 		var choice int
 		fmt.Print("Tape le chiffre correspondant : ")
 		fmt.Scan(&choice)
@@ -76,10 +74,9 @@ func ChooseRace() string {
 
 func ChooseJob() string {
 	for {
-		fmt.Println("Choisis un métier :")
-		fmt.Println("1. Guerrier")
-		fmt.Println("2. Mage")
-		fmt.Println("3. Voleur")
+		fmt.Println("\033[1;33m1.\033[0m Guerrier")
+		fmt.Println("\033[1;32m2.\033[0m Mage")
+		fmt.Println("\033[1;34m3.\033[0m Voleur")
 		var choice int
 		fmt.Print("Tape le chiffre correspondant : ")
 		fmt.Scan(&choice)
@@ -114,9 +111,19 @@ func CreateCustomHero() Person {
 	}
 }
 
+func ShowInventory() {
+	fmt.Println("  ___                 _        _           ")
+	fmt.Println(" |_ _|_ __ ___  _ __ | |_ __ _(_)_ __  ___ ")
+	fmt.Println("  | || '_ ` _ \\| '_ \\| __/ _` | | '_ \\/ __|")
+	fmt.Println("  | || | | | | | |_) | || (_| | | | | | \\__ \\")
+	fmt.Println(" |___|_| |_| |_| .__/ \\__\\__,_|_|_| |_|___/")
+	fmt.Println("              |_|                           ")
+}
+
 func (p Person) ShowInfo() {
-	fmt.Printf("\n===== FICHE DU HÉROS =====\n")
+	ShowInventory()
 	fmt.Printf("Nom : %s\nÂge : %d\nVille : %s\nRace : %s\nMétier : %s\nNiveau : %d\nHP : %d\nXP : %d\nInventaire : %v\n",
 		p.Name, p.Age, p.City, p.Race, p.Job, p.Level, p.HP, p.XP, p.Inventory)
 	fmt.Println("==========================")
 }
+

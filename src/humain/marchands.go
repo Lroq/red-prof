@@ -110,7 +110,14 @@ func (m *Marchand) Vendre(h *Person, itemName string, quantite int) error {
 
 func (m *Marchand) AccessShopMenu(p *Person) {
 	for {
-		fmt.Println("\n=== Menu Marchand ===")
+		fmt.Println("\n\033[1;33m")
+		fmt.Println("  __  __                 _                 _     _           _ ")
+		fmt.Println(" | |  | |               | |               | |   | |         | |")
+		fmt.Println(" | |  | | ___  _ __ __| |   __ _ _ __   __| | ___  _ __ ___| |")
+		fmt.Println(" | |  | |/ _ \\| '__/ _` |  / _` | '_ \\ / _` |/ _ \\| '__/ _ \\")
+		fmt.Println(" | |__| | (_) | | | (_| | | (_| | | | | (_| | (_) | | |  __/")
+		fmt.Println("  \\____/ \\___/|_|  \\__,_|  \\__,_|_| |_|\\__,_|\\___/|_|  \\___|")
+		fmt.Println("\033[0m")
 		if len(m.Items) == 0 {
 			fmt.Println("Le marchand n'a plus de stock.")
 			return
